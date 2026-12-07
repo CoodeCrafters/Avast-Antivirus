@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avast Antivirus - Free Security</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    color: #1a1a2e;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: #1b1b2f;
+    color: #fff;
+    padding: 8px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+  .topbar a { color: #b0b0c0; text-decoration: none; margin-left: 16px; }
+  .topbar a:hover { color: #fff; }
+
+  header {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ff7800;
+    letter-spacing: -0.5px;
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #ff7800, #ff4d00);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  nav { display: flex; gap: 28px; }
+  nav a {
+    text-decoration: none;
+    color: #2c2c3e;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: #ff7800; border-bottom-color: #ff7800; }
+
+  .header-btns { display: flex; gap: 12px; align-items: center; }
+  .btn {
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid #ff7800;
+    color: #ff7800;
+  }
+  .btn-outline:hover { background: #fff3e8; }
+  .btn-solid {
+    background: #ff7800;
+    color: #fff;
+  }
+  .btn-solid:hover { background: #e06a00; }
+
+  .hero {
+    background: linear-gradient(135deg, #1b1b2f 0%, #2d2d4a 60%, #3a1a00 100%);
+    color: #fff;
+    padding: 64px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-text { max-width: 560px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,120,0,0.18);
+    color: #ffb070;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,120,0,0.35);
+  }
+  .hero h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    font-weight: 800;
+  }
+  .hero h1 span { color: #ff7800; }
+  .hero p {
+    font-size: 16px;
+    color: #c0c0d0;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .btn-solid {
+    padding: 13px 30px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+  .hero .btn-outline {
+    padding: 13px 30px;
+    font-size: 15px;
+    border-radius: 8px;
+    border-color: #fff;
+    color: #fff;
+  }
+  .hero .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  .hero-shield {
+    width: 220px;
+    height: 220px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .shield-outer {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,120,0,0.35), transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .shield-inner {
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #ff7800, #ff4d00);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    box-shadow: 0 10px 40px rgba(255,120,0,0.45);
+    transform: rotate(45deg);
+  }
+  .shield-inner span { transform: rotate(-45deg); }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .status-section {
+    max-width: 1200px;
+    margin: -40px auto 0;
+    padding: 0 32px;
+    position: relative;
+    z-index: 10;
+  }
+  .status-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .status-left { display: flex; align-items: center; gap: 16px; }
+  .status-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e6f9ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+  .status-info h3 { font-size: 17px; margin-bottom: 3px; }
+  .status-info p { font-size: 13px; color: #6b6b80; }
+  .status-meta { display: flex; gap: 36px; }
+  .status-meta div { text-align: center; }
+  .status-meta .num { font-size: 20px; font-weight: 800; color: #ff7800; }
+  .status-meta .lbl { font-size: 11px; color: #6b6b80; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .features {
+    max-width: 1200px;
+    margin: 56px auto;
+    padding: 0 32px;
+  }
+  .features h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 8px;
+    color: #1b1b2f;
+  }
+  .features .sub {
+    text-align: center;
+    color: #6b6b80;
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .feature-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(255,120,0,0.15);
+  }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff3e8;
+    color: #ff7800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .feature-card h3 { font-size: 16px; margin-bottom: 8px; }
+  .feature-card p { font-size: 13px; color: #6b6b80; line-height: 1.5; }
+
+  footer {
+    background: #1b1b2f;
+    color: #a0a0b8;
+    padding: 40px 32px;
+    margin-top: 60px;
+    font-size: 13px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-inner .logo { font-size: 18px; }
+  footer a { color: #a0a0b8; text-decoration: none; margin-right: 20px; }
+  footer a:hover { color: #fff; }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,20,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 620px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    overflow: hidden;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-head {
+    background: #1b1b2f;
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-head h3 { font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .modal-head .key-badge {
+    background: #ff7800;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .modal-close {
+    background: transparent;
+    border: none;
+    color: #a0a0b8;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-close:hover { color: #fff; }
+
+  .modal-body { padding: 20px 24px; max-height: 340px; overflow-y: auto; }
+
+  .file-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #e8e8f0;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13px;
+  }
+  .file-item:hover { background: #fff8f2; border-color: #ffcd99; }
+  .file-item.selected { background: #fff3e8; border-color: #ff7800; }
+
+  .file-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #ff7800;
+    cursor: pointer;
+  }
+  .file-item .fname { font-weight: 600; color: #1b1b2f; flex: 1; }
+  .file-item .fsize { font-size: 11px; color: #9090a8; }
+
+  .modal-foot {
+    padding: 14px 24px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafc;
+  }
+  .modal-foot .hint { font-size: 12px; color: #6b6b80; }
+  .modal-foot .hint kbd {
+    background: #1b1b2f;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: monospace;
+  }
+
+  .copy-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1b1b2f;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 2000;
+  }
+  .copy-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .code-preview {
+    margin-top: 16px;
+    padding: 12px;
+    background: #1b1b2f;
+    color: #e0e0f0;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    max-height: 140px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    display: none;
+  }
+  .code-preview.active { display: block; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px; }
+    .hero h1 { font-size: 28px; }
+    .hero-shield { width: 150px; height: 150px; }
+    .shield-inner { width: 100px; height: 100px; font-size: 44px; }
+    nav { display: none; }
+    .status-meta { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Avast Secure Browser • Free download</span>
+  <div>
+    <a href="#">Support</a>
+    <a href="#">Login</a>
+    <a href="#">Store</a>
+  </div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">A</div>
+    avast
+  </div>
+  <nav>
+    <a href="#">Products</a>
+    <a href="#">Business</a>
+    <a href="#">Security</a>
+    <a href="#">Blog</a>
+    <a href="#">Downloads</a>
+  </nav>
+  <div class="header-btns">
+    <button class="btn btn-outline">Sign in</button>
+    <button class="btn btn-solid">Get Free Antivirus</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-badge">★ Trusted by 435 million users</span>
+    <h1>Free antivirus for <span>your digital life</span></h1>
+    <p>Protect your PC, Mac, and Android from viruses, malware, and ransomware. Fast, lightweight, and completely free — forever.</p>
+    <div class="hero-buttons">
+      <button class="btn btn-solid">Download Free Antivirus</button>
+      <button class="btn btn-outline">See all products</button>
+    </div>
+  </div>
+  <div class="hero-shield">
+    <div class="shield-outer">
+      <div class="shield-inner"><span>🛡</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="status-section">
+  <div class="status-card">
+    <div class="status-left">
+      <div class="status-icon">✅</div>
+      <div class="status-info">
+        <h3>Your device is protected</h3>
+        <p>Last scan: Today at 10:42 AM • Real-time protection active</p>
+      </div>
+    </div>
+    <div class="status-meta">
+      <div><div class="num">0</div><div class="lbl">Threats</div></div>
+      <div><div class="num">7</div><div class="lbl">Shields On</div></div>
+      <div><div class="num">98%</div><div class="lbl">Health</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="features">
+  <h2>Everything you need to stay safe</h2>
+  <p class="sub">Comprehensive protection, zero cost</p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🛡</div>
+      <h3>Antivirus Engine</h3>
+      <p>Stops viruses, malware, spyware, and ransomware before they reach your device.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Web Shield</h3>
+      <p>Blocks malicious websites and phishing attempts in real time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📧</div>
+      <h3>Email Protection</h3>
+      <p>Scans attachments and links to keep your inbox free of threats.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Wi-Fi Inspector</h3>
+      <p>Detects vulnerabilities in your network and connected devices.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="color:#ff7800;margin-bottom:10px;">
+        <div class="logo-icon" style="width:28px;height:28px;font-size:14px;">A</div>
+        avast
+      </div>
+      <p style="max-width:280px;line-height:1.5;">© 2026 Avast Software. All rights reserved. Protecting your digital life.</p>
+    </div>
+    <div>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Legal</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="codeModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3><span class="key-badge">F7</span> Code Directory</h3>
+      <button class="modal-close" id="closeModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="file-list" id="fileList"></div>
+      <div class="code-preview" id="codePreview"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint">Select files, then press <kbd>Ctrl</kbd> + <kbd>F3</kbd> to copy</span>
+      <span class="hint" id="selectedCount">0 selected</span>
+    </div>
+  </div>
+</div>
+
+<div class="copy-toast" id="copyToast">✓ Code copied to clipboard</div>
+
+<script>
+/* ============================================================
+   FILE DIRECTORY — real files live under antivirus/
+   ============================================================ */
+const files = [
+  { name: "BinarySearch.c", size: 2110, path: "antivirus/BinarySearch.c" },
+  { name: "bubblesort.c", size: 1060, path: "antivirus/bubblesort.c" },
+  { name: "Factorial.c", size: 802, path: "antivirus/Factorial.c" },
+  { name: "fibonaccirecursion.c", size: 2289, path: "antivirus/fibonaccirecursion.c" },
+  { name: "fractionalknapsack.c", size: 2692, path: "antivirus/fractionalknapsack.c" },
+  { name: "huffmancoding.c", size: 4572, path: "antivirus/huffmancoding.c" },
+  { name: "Insertionsort.c", size: 1307, path: "antivirus/Insertionsort.c" },
+  { name: "jobsequencing.c", size: 1921, path: "antivirus/jobsequencing.c" },
+  { name: "knapsackdynamicprogramming.c", size: 1475, path: "antivirus/knapsackdynamicprogramming.c" },
+  { name: "knapsackmultiplecapacities.c", size: 1872, path: "antivirus/knapsackmultiplecapacities.c" },
+  { name: "Kruskalsalgo.c", size: 2277, path: "antivirus/Kruskalsalgo.c" },
+  { name: "kthsmallestelement.c", size: 1565, path: "antivirus/kthsmallestelement.c" },
+  { name: "MajorityElement.c", size: 2292, path: "antivirus/MajorityElement.c" },
+  { name: "MatrixMultiplication.c", size: 1446, path: "antivirus/MatrixMultiplication.c" },
+  { name: "MergeSort.c", size: 1840, path: "antivirus/MergeSort.c" },
+  { name: "nqueen.c", size: 1368, path: "antivirus/nqueen.c" },
+  { name: "prims.c", size: 1552, path: "antivirus/prims.c" },
+  { name: "QuickSort.c", size: 1787, path: "antivirus/QuickSort.c" },
+  { name: "QuickSortStrategies.c", size: 4404, path: "antivirus/QuickSortStrategies.c" },
+  { name: "SimultaneousMaxMIn.c", size: 1642, path: "antivirus/SimultaneousMaxMIn.c" },
+  { name: "TravellingSalesmanComapreBruteDyanmicProgramming.c", size: 4302, path: "antivirus/TravellingSalesmanComapreBruteDyanmicProgramming.c" },
+  { name: "TravellingSalesmanDyanmicProgramming.c", size: 2486, path: "antivirus/TravellingSalesmanDyanmicProgramming.c" }
+];
+
+/* ============================================================
+   FILE CACHE + FETCH
+   ============================================================ */
+const fileCache = {};
+
+async function getFileContent(filename) {
+  if (fileCache[filename]) return fileCache[filename];
+
+  const file = files.find(f => f.name === filename);
+  if (!file) return `// File not found: ${filename}`;
+
+  try {
+    const response = await fetch(file.path);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const text = await response.text();
+    fileCache[filename] = text;
+    return text;
+  } catch (err) {
+    const msg = `// Could not load ${file.path}\n// Error: ${err.message}\n// Make sure you are running via a local server (not file://)`;
+    fileCache[filename] = msg;
+    return msg;
+  }
+}
+
+async function preloadAllFiles() {
+  await Promise.all(files.map(f => getFileContent(f.name)));
+}
+
+/* ============================================================
+   MODAL ELEMENTS
+   ============================================================ */
+const modal = document.getElementById('codeModal');
+const fileList = document.getElementById('fileList');
+const closeBtn = document.getElementById('closeModal');
+const selectedCountEl = document.getElementById('selectedCount');
+const copyToast = document.getElementById('copyToast');
+const codePreview = document.getElementById('codePreview');
+
+/* ============================================================
+   BUILD FILE LIST
+   ============================================================ */
+function buildFileList() {
+  fileList.innerHTML = '';
+  files.forEach((file, idx) => {
+    const item = document.createElement('label');
+    item.className = 'file-item';
+    item.dataset.index = idx;
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.dataset.filename = file.name;
+
+    const name = document.createElement('span');
+    name.className = 'fname';
+    name.textContent = file.name;
+
+    const size = document.createElement('span');
+    size.className = 'fsize';
+    size.textContent = `${file.size} B`;
+
+    item.appendChild(cb);
+    item.appendChild(name);
+    item.appendChild(size);
+
+    cb.addEventListener('change', () => {
+      item.classList.toggle('selected', cb.checked);
+      updateSelectedCount();
+      updatePreview();
+    });
+
+    fileList.appendChild(item);
+  });
+}
+
+function updateSelectedCount() {
+  const checked = fileList.querySelectorAll('input[type="checkbox"]:checked');
+  selectedCountEl.textContent = `${checked.length} selected`;
+}
+
+/* ============================================================
+   PREVIEW (async — reads real files)
+   ============================================================ */
+async function updatePreview() {
+  const checked = fileList.querySelectorAll('input[type="checkbox"]:checked');
+  if (checked.length === 0) {
+    codePreview.classList.remove('active');
+    codePreview.textContent = '';
+    return;
+  }
+
+  codePreview.classList.add('active');
+  codePreview.textContent = 'Loading...';
+
+  let combined = '';
+  for (const cb of checked) {
+    const fname = cb.dataset.filename;
+    const content = await getFileContent(fname);
+    combined += `/* ===== ${fname} ===== */\n` + content + '\n\n';
+  }
+  codePreview.textContent = combined;
+}
+
+/* ============================================================
+   OPEN / CLOSE MODAL
+   ============================================================ */
+function openModal() {
+  modal.classList.add('active');
+  if (fileList.children.length === 0) {
+    buildFileList();
+    preloadAllFiles();
+  }
+}
+
+function closeModal() {
+  modal.classList.remove('active');
+}
+
+closeBtn.addEventListener('click', closeModal);
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeModal();
+});
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   F7      → open modal
+   Ctrl+F3 → copy selected files
+   ============================================================ */
+document.addEventListener('keydown', async (e) => {
+
+  if (e.key === 'F7') {
+    e.preventDefault();
+    openModal();
+    return;
+  }
+
+  if (e.ctrlKey && e.key === 'F3') {
+    e.preventDefault();
+
+    const checked = fileList.querySelectorAll('input[type="checkbox"]:checked');
+    if (checked.length === 0) {
+      showToast('⚠ No files selected');
+      return;
+    }
+
+    showToast('⏳ Loading files...');
+
+    let combined = '';
+    for (const cb of checked) {
+      const fname = cb.dataset.filename;
+      const content = await getFileContent(fname);
+      combined += `/* ===== ${fname} ===== */\n` + content + '\n\n';
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(combined);
+        showToast(`✓ Copied ${checked.length} file(s)`);
+      } catch (err) {
+        fallbackCopy(combined, checked.length);
+      }
+    } else {
+      fallbackCopy(combined, checked.length);
+    }
+  }
+});
+
+/* ============================================================
+   FALLBACK COPY
+   ============================================================ */
+function fallbackCopy(text, count) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(`✓ Copied ${count} file(s)`);
+  } catch (err) {
+    showToast('✗ Copy failed');
+  }
+  document.body.removeChild(ta);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer = null;
+function showToast(msg) {
+  copyToast.textContent = msg;
+  copyToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    copyToast.classList.remove('show');
+  }, 2200);
+}
+
+/* ============================================================
+   TAB SWITCH → always show Avast page
+   ============================================================ */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    modal.classList.remove('active');
+  } else {
+    document.title = 'Avast Antivirus - Free Security';
+  }
+});
+
+window.addEventListener('focus', () => {
+  document.title = 'Avast Antivirus - Free Security';
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+buildFileList();
+updateSelectedCount();
+</script>
+</body>
+</html>
